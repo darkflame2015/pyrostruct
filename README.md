@@ -15,6 +15,10 @@ npm run build
 npm run check:export
 ```
 
+Run `npm run check:browser` with Google Chrome installed to check responsive layouts and interactions. It uses local build files and simulated responses, so no email or payment is sent.
+
+Each successful push to `main` produces a **pyrostruct-site** ZIP in the [Check site workflow](https://github.com/darkflame2015/pyrostruct/actions/workflows/check-site.yml). For a checkout-enabled build, supply the public key as the repository variable `NEXT_PUBLIC_RAZORPAY_KEY_ID`.
+
 Publish the **contents of `out/`** on a static host with directory indexes. The older `pyrostruct_deploy.zip` in the repository predates this build process. Always create a new export for deployment.
 
 - The home, about and services pages use native links, a disclosure menu and a dialog. After Next.js renders them, `scripts/static-pages.mjs` removes the hydration scripts from those three HTML files. If you add a React interaction to one of these routes, remove it from the static list and update the checks.
