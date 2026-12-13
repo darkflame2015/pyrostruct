@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Transparent pricing for premium web development and SaaS applications. Choose the plan that fits your ambition.",
-};
+export const metadata = pageMetadata(
+  '/pricing/',
+  'Website & SaaS Pricing in INR | PyroStruct',
+  'Compare four PyroStruct website and SaaS plans, their features, project timelines and maintenance options. View prices in INR, USD, EUR or CAD.',
+);
 
 export default function PricingLayout({
   children,

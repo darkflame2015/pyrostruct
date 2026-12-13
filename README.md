@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PyroStruct
 
-## Getting Started
+A Next.js portfolio for Sagnik Datta. The public site is [pyrostruct.in](https://pyrostruct.in/).
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node.js 22. Install the locked dependencies with `npm ci`, then run `npm run dev`. The local development server uses the standard Next.js runtime.
+
+## Production
+
+```sh
+npm ci
+npm run lint
+npm run build
+npm run check:export
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Publish the **contents of `out/`** on a static host with directory indexes. The older `pyrostruct_deploy.zip` in the repository predates this build process. Always create a new export for deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- The home, about and services pages use native links, a disclosure menu and a dialog. After Next.js renders them, `scripts/static-pages.mjs` removes the hydration scripts from those three HTML files. If you add a React interaction to one of these routes, remove it from the static list and update the checks.
+- Pricing and contact retain their client runtime. The export check verifies the five pages, internal links, search metadata and the static pages’ JavaScript budget.
+- Serve the site over HTTPS. Enable compression for HTML, CSS, JS and SVG if available, and long-lived caching for hashed `/_next/static/` assets. Keep unversioned HTML and public files revalidatable.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Server endpoints
 
-## Learn More
+A static export cannot run the POST handlers in `app/api/`. Keep a server or proxy for `/api/contact`, `/api/razorpay/create-order` and `/api/razorpay/verify` on the same origin. Configure SMTP and Razorpay secrets only on that server. Set the public `NEXT_PUBLIC_RAZORPAY_KEY_ID` at build time for checkout.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Outfit is self-hosted under the SIL Open Font License in `app/fonts/`.

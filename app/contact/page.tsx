@@ -1,8 +1,3 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'framer-motion';
-import { VapourText } from '@/components/ui/vapour-text';
 import { ContactForm } from '@/components/ui/contact-form';
 import styles from './page.module.css';
 
@@ -61,15 +56,9 @@ export default function ContactPage() {
           <div style={{ textAlign: 'center' }}>
             <span className="section-label">Contact</span>
           </div>
-          <VapourText
-            text="Initiate an Alliance"
-            as="h1"
-            delay={0.2}
-            staggerDelay={0.025}
-          />
+          <h1>Tell me about your project</h1>
           <p className={styles.heroSubtitle}>
-            Ready to engineer digital supremacy? Drop us a line.
-            Our elite team is prepared to elevate your brand to the next echelon.
+            Share your goals, timeline and budget. I’ll get back to you within 24 hours.
           </p>
         </div>
       </section>
@@ -80,9 +69,9 @@ export default function ContactPage() {
           <div className={styles.contactGrid}>
             {/* Form */}
             <div className={styles.formWrap}>
-              <h3 style={{ marginBottom: '8px' }}>Send us a message</h3>
+              <h2 style={{ marginBottom: '8px', fontSize: '1.65rem' }}>Send a message</h2>
               <p style={{ color: 'var(--fg-dim)', fontSize: '0.9rem', marginBottom: '32px' }}>
-                Fill out the form below and we&apos;ll connect you with the right team member.
+                Include any links or examples that would help me understand your brief.
               </p>
               <ContactForm />
             </div>
@@ -90,15 +79,8 @@ export default function ContactPage() {
             {/* Info Panel */}
             <div className={styles.infoPanel}>
               <div className={styles.infoCards}>
-                {contactInfo.map((info, i) => (
-                  <motion.div
-                    key={info.label}
-                    className={styles.infoCard}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  >
+                {contactInfo.map((info) => (
+                  <div key={info.label} className={styles.infoCard}>
                     <div className={styles.infoIcon}>{info.icon}</div>
                     <div>
                       <p className={styles.infoLabel}>{info.label}</p>
@@ -110,18 +92,12 @@ export default function ContactPage() {
                         <p className={styles.infoValue}>{info.value}</p>
                       )}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
               {/* Extra CTA */}
-              <motion.div
-                className={styles.extraCta}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
+              <div className={styles.extraCta}>
                 <h4>Prefer a quick chat?</h4>
                 <p style={{ color: 'var(--fg-dim)', fontSize: '0.85rem', marginTop: '8px', lineHeight: '1.7' }}>
                   Schedule a free 15-minute consultation call to discuss your project requirements
@@ -137,7 +113,7 @@ export default function ContactPage() {
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </a>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>

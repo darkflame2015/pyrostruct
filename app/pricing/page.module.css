@@ -1,6 +1,6 @@
 /* ===== HERO ===== */
 .hero {
-  padding: 100px 0 40px;
+  padding: clamp(44px, 6vw, 88px) 0 22px;
 }
 
 .hero h1 {
@@ -29,7 +29,7 @@
 }
 
 .currencyBtn {
-  padding: 8px 16px;
+  padding: 10px clamp(8px, 3vw, 16px);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--fg-muted);
@@ -71,7 +71,7 @@
 .faqList {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
 }
 
 .faqItem {
@@ -82,7 +82,7 @@
 }
 
 .faqItem:hover,
-.faqOpen {
+.faqItem[open] {
   border-color: var(--border-hover);
 }
 
@@ -93,6 +93,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 20px 24px;
+  list-style: none;
   background: none;
   border: none;
   color: var(--fg);
@@ -104,6 +105,8 @@
   transition: color 0.2s ease;
 }
 
+.faqQuestion::-webkit-details-marker { display: none; }
+
 .faqQuestion:hover {
   color: var(--fg);
 }
@@ -114,7 +117,7 @@
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.faqOpen .faqChevron {
+.faqItem[open] .faqChevron {
   transform: rotate(180deg);
 }
 

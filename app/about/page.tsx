@@ -1,48 +1,37 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ShadowOverlay } from '@/components/ui/shadow-overlay';
-import { TextReveal } from '@/components/ui/text-reveal';
+import { pageMetadata } from '@/lib/site';
 import styles from './page.module.css';
+
+export const metadata = pageMetadata(
+  '/about/',
+  'Sagnik Datta, Web Developer & SaaS Architect | PyroStruct',
+  'Meet Sagnik Datta, the developer behind PyroStruct. Learn how he designs, builds and maintains websites and SaaS products for remote clients.',
+);
 
 export default function AboutPage() {
   return (
-    <main className={styles.main}>
-      <ShadowOverlay 
-        color="rgba(80, 80, 80, 0.4)" 
-        animation={{ scale: 25, speed: 20 }}
-        noise={{ opacity: 0.25, scale: 1.5 }}
-      />
-      <div className="container" style={{ position: 'relative', zIndex: 10 }}>
+    <div className={styles.main}>
+      <div className="container">
         <section className={styles.section}>
-          <TextReveal className={styles.title}>
-            I am Sagnik Datta,
-          </TextReveal>
-          <TextReveal className={styles.subtitle}>
-            A Professional Web Developer.
-          </TextReveal>
-          
+          <span className="section-label">About PyroStruct</span>
+          <h1 className={styles.title}>I’m Sagnik Datta.</h1>
+          <p className={styles.subtitle}>Web developer and SaaS architect.</p>
           <div className={styles.content}>
-            <TextReveal className={styles.paragraph}>
-              I am an undergrad student bridging fresh academic perspective with uncompromising professional rigor. I engineer bespoke digital experiences with a deep passion for the craft, guaranteeing unparalleled ongoing service and zero-friction updates.
-            </TextReveal>
-            
-            <TextReveal className={styles.paragraph}>
-              When you commission a project with PyroStruct, you aren't just getting a website. You are securing a long-term technical partnership built on trust, elite UI/UX design, and lightning-fast performance optimizations. I take pride in providing quality websites with love and proper service, ensuring your digital presence is always state-of-the-art.
-            </TextReveal>
+            <p className={styles.paragraph}>
+              I’m an undergraduate student and the developer behind PyroStruct.
+              I work with clients worldwide on websites, online stores and custom applications.
+            </p>
+            <p className={styles.paragraph}>
+              I start with the people who will use the product. For a store, that can mean making it
+              easier to find the right item on a phone. For a dashboard, it can mean bringing the
+              most important data into a single view. After launch, I offer ongoing updates,
+              maintenance and performance reviews.
+            </p>
           </div>
-
-          <motion.div 
-            className={styles.contactInfo}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-          >
+          <div className={styles.contactInfo}>
             <div className={styles.contactHeader}>
-              <h3 className={styles.contactTitle}>Let's Build Together</h3>
-              <p className={styles.contactSubtitle}>Ready to engineer something exceptional? Reach out directly.</p>
+              <h2 className={styles.contactTitle}>Let’s work together</h2>
+              <p className={styles.contactSubtitle}>Tell me what you have in mind and when you’d like to launch.</p>
             </div>
-            
             <div className={styles.contactGrid}>
               <div>
                 <a href="mailto:sagnik@pyrostruct.in" className={styles.contactDetail}>
@@ -50,7 +39,7 @@ export default function AboutPage() {
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                   </div>
                   <div className={styles.contactText}>
-                    <h4>Direct Email</h4>
+                    <h3>Direct Email</h3>
                     <p>sagnik@pyrostruct.in</p>
                   </div>
                 </a>
@@ -60,14 +49,14 @@ export default function AboutPage() {
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                   </div>
                   <div className={styles.contactText}>
-                    <h4>Direct Phone</h4>
+                    <h3>Direct Phone</h3>
                     <p>+91 9080930713</p>
                   </div>
                 </a>
               </div>
               
               <div className={styles.socialsContainer}>
-                <h4>Connect Professionally</h4>
+                <h3>Connect Professionally</h3>
                 <div className={styles.socials}>
                   <a href="https://www.linkedin.com/in/sagnikdatta07" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
@@ -84,9 +73,9 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

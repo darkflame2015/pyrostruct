@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 40px 32px;
+  padding: 44px clamp(18px, 1.75vw, 28px) 28px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -11,7 +11,6 @@
 }
 
 .card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
@@ -29,6 +28,7 @@
 
 .badge {
   position: absolute;
+  white-space: nowrap;
   top: -1px;
   left: 50%;
   transform: translateX(-50%);
@@ -87,6 +87,7 @@
 .priceWrap {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 32px;
   padding-bottom: 28px;
@@ -95,7 +96,7 @@
 
 .price {
   font-family: var(--font-heading);
-  font-size: 3rem;
+  font-size: clamp(2.1rem, 3vw, 2.6rem);
   font-weight: 800;
   color: var(--fg);
   letter-spacing: -0.03em;
@@ -132,7 +133,7 @@
 
 .excluded {
   color: var(--fg-dim);
-  opacity: 0.5;
+  text-decoration: line-through;
 }
 
 .excluded svg {
@@ -159,7 +160,6 @@
 .cta:hover {
   background: var(--bg-card-hover);
   border-color: var(--fg-muted);
-  transform: translateY(-2px);
 }
 
 .ctaPrimary {
@@ -172,4 +172,12 @@
   background: var(--accent-muted);
   border-color: var(--accent-muted);
   box-shadow: 0 8px 30px rgba(255, 255, 255, 0.1);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

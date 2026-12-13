@@ -1,6 +1,3 @@
-'use client';
-
-import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { TermsModal } from '@/components/ui/terms-modal';
@@ -9,34 +6,31 @@ import styles from './footer.module.css';
 const footerLinks = {
   company: [
     { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/#services', label: 'Services' },
-    { href: '/pricing', label: 'Pricing' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/about/', label: 'About' },
+    { href: '/services/', label: 'Services' },
+    { href: '/pricing/', label: 'Pricing' },
+    { href: '/contact/', label: 'Contact' },
   ],
   services: [
-    { href: '/contact', label: 'Web Development' },
-    { href: '/contact', label: 'SaaS Applications' },
-    { href: '/contact', label: 'UI/UX Design' },
-    { href: '/contact', label: 'Performance Audit' },
+    { href: '/#services', label: 'Web Development' },
+    { href: '/#services', label: 'SaaS Applications' },
+    { href: '/#services', label: 'UI/UX Design' },
+    { href: '/#services', label: 'Performance Audit' },
   ],
 };
 
 export function Footer() {
-  const [isTermsOpen, setIsTermsOpen] = React.useState(false);
-
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.grid}>
           {/* Brand column */}
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.logo}>
-              <Image src="/1.png" alt="PyroStruct Logo" width={180} height={60} style={{ display: 'block', height: 'auto' }} />
+            <Link prefetch={false} href="/" className={styles.logo}>
+              <Image src="/wordmark.webp" alt="PyroStruct" width={180} height={72} style={{ display: 'block', height: 'auto' }} />
             </Link>
             <p className={styles.brandDesc}>
-              Crafting premium digital experiences that ignite growth. 
-              We build websites and SaaS applications that stand out.
+              Web development, SaaS applications and interface design by Sagnik Datta.
             </p>
           </div>
 
@@ -46,7 +40,7 @@ export function Footer() {
             <ul className={styles.linkList}>
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className={styles.link}>{link.label}</Link>
+                  <Link prefetch={false} href={link.href} className={styles.link}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -58,7 +52,7 @@ export function Footer() {
             <ul className={styles.linkList}>
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className={styles.link}>{link.label}</Link>
+                  <Link prefetch={false} href={link.href} className={styles.link}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -79,7 +73,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <Link href="/contact" className={styles.link}>Book a Call</Link>
+                <Link prefetch={false} href="/contact/" className={styles.link}>Book a Call</Link>
               </li>
             </ul>
           </div>
@@ -87,15 +81,10 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className={styles.bottom}>
-          <p className={styles.copyright}>
-            © {new Date().getFullYear()} PyroStruct. All rights reserved. 
-            <button 
-              onClick={() => setIsTermsOpen(true)} 
-              style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', textDecoration: 'underline', marginLeft: '12px' }}
-            >
-              Terms & Conditions
-            </button>
-          </p>
+          <div className={styles.copyright}>
+            © {new Date().getFullYear()} PyroStruct. All rights reserved.
+            <TermsModal />
+          </div>
           <div className={styles.socials}>
             {/* Twitter/X */}
             <a href="https://x.com/Sagnik22629298" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={styles.socialIcon}>
@@ -135,8 +124,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-      
-      <TermsModal isOpen={isTermsOpen} onClose={() => setIsTermsOpen(false)} />
     </footer>
   );
 }

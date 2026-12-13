@@ -1,75 +1,22 @@
-.hero {
-  position: relative;
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #000;
-}
-
-.heroContent {
-  position: relative;
-  z-index: 10;
-  text-align: center;
-  padding: 100px 24px 60px;
+.work { padding-top: clamp(50px, 6vw, 88px); }
+.intro { max-width: 610px; margin: 22px 0 48px; font-size: 1.15rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 24px; }
+.card {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 16px;
+  padding: clamp(24px, 3.5vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse 65% 100% at 110% -15%, #452617, transparent), var(--bg-elevated);
+  transition: border-color .2s, transform .25s var(--ease-out-expo);
 }
-
-@media (min-width: 768px) {
-  .heroContent {
-    padding: 140px 24px 100px;
-  }
+.card:hover, .card:focus-visible { border-color: #ec9d6777; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .card:hover { transform: translateY(-5px); }
 }
-
-.heroTitle {
-  margin: 32px 0 40px;
-}
-
-.heroTitle h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  text-align: center;
-}
-
-.revealWrapper {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.revealText {
-  font-size: clamp(1rem, 2.2vw, 1.8rem);
-  font-weight: 500;
-  line-height: 1.8;
-  letter-spacing: 0.02em;
-  color: var(--fg);
-  padding: 30px 0 70px;
-}
-
-.heroFade {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 200px;
-  background: linear-gradient(to top, var(--bg), transparent);
-  z-index: 5;
-  pointer-events: none;
-}
-
-.portfolioSection {
-  background: var(--bg);
-}
-
-.sectionHeader {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.ctaSection {
-  background: var(--bg-elevated);
-  padding-bottom: 100px;
-}
+.number { color: var(--ember); font: .85rem ui-monospace, monospace; margin-bottom: 28px; }
+.card h2 { font-size: clamp(1.55rem, 2.5vw, 2.25rem); }
+.card p { flex: 1; margin-bottom: 10px; }
+.ctaSection { text-align: center; background: var(--bg-elevated); }
+.ctaSection h2 { margin-bottom: 32px; }

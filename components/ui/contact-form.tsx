@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { VaporizeInput } from './vaporize-input';
 import styles from './contact-form.module.css';
 
 interface FormData {
@@ -24,6 +22,7 @@ export function ContactForm() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setSubmitted(false);
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -41,58 +40,49 @@ export function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
+      if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
         throw new Error('Failed to send message');
       }
 
       setSubmitted(true);
-      
-      // Reset after a moment
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      }, 3000); // Give time for vaporize to play before clearing
+
+      setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       console.error(err);
-      setErrorMsg('An error occurred. Please try again later.');
+      setErrorMsg('Your message could not be sent. Please try again or email ');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <motion.form
-      className={styles.form}
-      onSubmit={handleSubmit}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <form className={styles.form} onSubmit={handleSubmit} method="post" action="/api/contact">
       <div className={styles.row}>
         <div className={styles.field}>
-          <VaporizeInput
+          <label htmlFor="contact-name" className="input-label">Name</label>
+          <input
             id="contact-name"
+            className="input"
+            autoComplete="name"
             name="name"
             type="text"
-            label="Name"
-            placeholder="e.g., Johnathan Doe"
+            placeholder="Your name"
             value={formData.name}
             onChange={handleChange}
-            isSent={submitted}
             required
           />
         </div>
         <div className={styles.field}>
-          <VaporizeInput
+          <label htmlFor="contact-email" className="input-label">Email</label>
+          <input
             id="contact-email"
+            className="input"
+            autoComplete="email"
             name="email"
             type="email"
-            label="Email"
-            placeholder="e.g., your.name@company-domain.com"
+            placeholder="you@example.com"
             value={formData.email}
             onChange={handleChange}
-            isSent={submitted}
             required
           />
         </div>
@@ -123,28 +113,28 @@ export function ContactForm() {
       </div>
 
       <div className={styles.field}>
-        <VaporizeInput
+        <label htmlFor="contact-message" className="input-label">Message</label>
+        <textarea
           id="contact-message"
+          className="input"
           name="message"
-          multiline
-          label="Message"
-          placeholder="Please describe your project, its goals, timeline, and any specific requirements you have..."
+          placeholder="What would you like to build?"
           value={formData.message}
           onChange={handleChange}
-          isSent={submitted}
           required
           rows={5}
         />
       </div>
 
       {errorMsg && (
-        <div style={{ color: '#ff4444', marginTop: '10px', fontSize: '0.9rem' }}>
-          {errorMsg}
+        <div role="alert" style={{ color: '#ffb899', marginTop: '10px', fontSize: '0.9rem' }}>
+          {errorMsg}<a className="text-link" href="mailto:sagnik@pyrostruct.in">sagnik@pyrostruct.in</a>.
         </div>
       )}
 
       <button
         type="submit"
+        aria-live="polite"
         className={`btn btn-primary ${styles.submitBtn}`}
         disabled={submitted || isSubmitting}
         style={{ marginTop: '16px' }}
@@ -154,15 +144,15 @@ export function ContactForm() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
             </svg>
-            Transmission Sent
+            Message sent
           </>
         ) : isSubmitting ? (
           <>
-            Deploying...
+            Sending…
           </>
         ) : (
           <>
-            Deploy Message
+            Send message
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
@@ -170,6 +160,6 @@ export function ContactForm() {
           </>
         )}
       </button>
-    </motion.form>
+    </form>
   );
 }

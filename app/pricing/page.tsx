@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { VapourText } from '@/components/ui/vapour-text';
 import { PricingCard } from '@/components/ui/pricing-card';
 import styles from './page.module.css';
 
@@ -105,7 +103,7 @@ const faqs = [
   },
   {
     question: 'Can I see examples of your work?',
-    answer: 'Absolutely. Please check out our Services page for interactive previews of our recent projects, or contact us during our initial call for more relevant case studies.',
+    answer: 'Absolutely. Please check out our Services page for links to our recent projects, or contact us during our initial call for more relevant case studies.',
   },
   {
     question: 'What if I need changes after the project is delivered?',
@@ -114,38 +112,37 @@ const faqs = [
 ];
 
 export default function PricingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeCurrencyIndex, setActiveCurrencyIndex] = useState(0);
   const [currencies, setCurrencies] = useState(initialCurrencies);
 
-  useEffect(() => {
-    async function fetchRates() {
-      try {
-        const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/inr.json');
-        if (!res.ok) return;
-        const data = await res.json();
-        const rates = data.inr;
-        if (rates) {
-          setCurrencies([
-            { code: 'INR', symbol: '₹', rate: 1, label: 'INR' },
-            { code: 'USD', symbol: '$', rate: rates.usd, label: 'US Dollar' },
-            { code: 'EUR', symbol: '€', rate: rates.eur, label: 'Euro' },
-            { code: 'CAD', symbol: 'CA$', rate: rates.cad, label: 'Canadian Dollar' },
-          ]);
-        }
-      } catch (err) {
-        console.error('Failed to fetch live rates', err);
-      }
+  // INR is the base price. Only request rates when a visitor asks for a conversion.
+  const [ratesRequested, setRatesRequested] = useState(false);
+  async function selectCurrency(index: number) {
+    setActiveCurrencyIndex(index);
+    if (index === 0 || ratesRequested) return;
+    setRatesRequested(true);
+    try {
+      const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/inr.json');
+      if (!res.ok) throw new Error('Rates unavailable');
+      const rates = (await res.json()).inr;
+      setCurrencies(initialCurrencies.map(currency => {
+        const rate = rates?.[currency.code.toLowerCase()];
+        return currency.code !== 'INR' && Number.isFinite(rate) && rate > 0
+          ? { ...currency, rate }
+          : currency;
+      }));
+    } catch {
+      // Keep the fallback rates offline and allow a later retry.
+      setRatesRequested(false);
     }
-    fetchRates();
-  }, []);
+  }
 
   // Clean up body overflow if user leaves the page or uses the back button while Razorpay is open
   useEffect(() => {
     const handlePopState = () => {
       document.body.style.overflow = 'auto';
     };
-    
+
     window.addEventListener('popstate', handlePopState);
     return () => {
       document.body.style.overflow = 'auto';
@@ -154,8 +151,8 @@ export default function PricingPage() {
   }, []);
 
   const activeCurrency = currencies[activeCurrencyIndex];
-  
-  const handlePayment = async (tier: any, currentPrice: number) => {
+
+  const handlePayment = async (tier: (typeof pricingTiers)[number], currentPrice: number) => {
     const { loadRazorpay } = await import('@/lib/razorpay');
     const res = await loadRazorpay();
     if (!res) {
@@ -182,7 +179,7 @@ export default function PricingPage() {
       }
 
       const orderData = await orderResponse.json();
-      
+
       if (!orderResponse.ok) {
         throw new Error(orderData.error || 'Failed to create order');
       }
@@ -194,9 +191,9 @@ export default function PricingPage() {
         currency: orderData.order.currency,
         name: 'PyroStruct',
         description: `${tier.tier} Plan`,
-        image: '/logo.png',
+        image: '/2.png',
         order_id: orderData.order.id, // Required for live transactions
-        handler: async function (response: any) {
+        handler: async function (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) {
           // 3. Verify payment signature on the backend
           try {
             const verifyRes = await fetch('/api/razorpay/verify', {
@@ -222,7 +219,7 @@ export default function PricingPage() {
           }
         },
         prefill: {
-          name: '', 
+          name: '',
           email: '',
           contact: ''
         },
@@ -236,11 +233,15 @@ export default function PricingPage() {
         }
       };
 
-      const paymentObject = new (window as any).Razorpay(options);
+      const { Razorpay } = window as Window & {
+        Razorpay?: new (settings: typeof options) => { open: () => void };
+      };
+      if (!Razorpay) throw new Error('Razorpay is unavailable. Please try again.');
+      const paymentObject = new Razorpay(options);
       paymentObject.open();
-    } catch (err: any) {
+    } catch (err) {
       console.error('Checkout error:', err);
-      alert(err.message || 'Something went wrong initiating the payment.');
+      alert(err instanceof Error ? err.message : 'Something went wrong initiating the payment.');
     }
   };
 
@@ -258,22 +259,18 @@ export default function PricingPage() {
           <div style={{ textAlign: 'center' }}>
             <span className="section-label">Pricing</span>
           </div>
-          <VapourText
-            text="Exclusive Plans for Elite Brands"
-            as="h1"
-            delay={0.2}
-            staggerDelay={0.02}
-          />
+          <h1>Website &amp; SaaS plans</h1>
           <p className={styles.heroSubtitle}>
-            Invest in digital infrastructure that commands absolute market authority. From elegant foundations to custom enterprise architectures, our solutions are engineered for unparalleled performance.
+            Compare features and starting prices for a personal website, an online store or a custom application.
           </p>
-          
+
           <div className={styles.currencyToggle}>
             {currencies.map((currency, idx) => (
               <button
                 key={currency.code}
                 className={`${styles.currencyBtn} ${idx === activeCurrencyIndex ? styles.currencyActive : ''}`}
-                onClick={() => setActiveCurrencyIndex(idx)}
+                aria-pressed={idx === activeCurrencyIndex}
+                onClick={() => selectCurrency(idx)}
               >
                 {currency.code}
               </button>
@@ -286,17 +283,12 @@ export default function PricingPage() {
       <section className={styles.pricingGrid}>
         <div className="container">
           <div className="grid-4">
-            {pricingTiers.map((tier, i) => {
+            {pricingTiers.map((tier) => {
               const isEnterprise = tier.tier === 'Enterprise';
               const discount = Math.round(((tier.originalPrice - tier.basePrice) / tier.originalPrice) * 100);
               return (
-              <div 
-                key={tier.tier}
-                style={{
-                  height: '100%',
-                }}
-              >
-                <PricingCard 
+                <PricingCard
+                  key={tier.tier}
                   tier={tier.tier}
                   price={formatPrice(tier.basePrice)}
                   originalPrice={formatPrice(tier.originalPrice)}
@@ -305,89 +297,43 @@ export default function PricingPage() {
                   description={tier.description}
                   features={tier.features}
                   popular={tier.popular}
-                  index={i}
                   ctaText={isEnterprise ? 'Contact Us' : 'Pay'}
                   onCtaClick={!isEnterprise ? () => handlePayment(tier, tier.basePrice) : undefined}
                 />
-              </div>
-              )
+              );
             })}
           </div>
 
-          <motion.p
-            className={styles.pricingNote}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            All prices are starting points based on live approximate exchange rates. Final pricing depends on project scope and precise requirements.
+          <div className={styles.pricingNote}>
+            Prices are estimates based on project scope. Currency conversions are approximate.
             <br />
-            <Link href="/contact" className="glass-button">
+            <Link href="/contact/" prefetch={false} className="text-link">
               Get a Custom Quote
             </Link>
-          </motion.p>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
       <section className={`section ${styles.faqSection}`}>
         <div className="container" style={{ maxWidth: '800px' }}>
-          <motion.div
-            style={{ textAlign: 'center', marginBottom: '60px' }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div style={{ textAlign: 'center', marginBottom: '36px' }}>
             <span className="section-label">FAQ</span>
-            <VapourText text="Common Questions" as="h2" className="section-title" />
-          </motion.div>
-
+            <h2>Common questions</h2>
+          </div>
           <div className={styles.faqList}>
-            {faqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                className={`${styles.faqItem} ${openFaq === i ? styles.faqOpen : ''}`}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-              >
-                <button
-                  className={styles.faqQuestion}
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  aria-expanded={openFaq === i}
-                >
-                  <span>{faq.question}</span>
-                  <svg
-                    className={styles.faqChevron}
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
+            {faqs.map(faq => (
+              <details key={faq.question} name="pricing" className={styles.faqItem}>
+                <summary className={styles.faqQuestion}>
+                  {faq.question}
+                  <svg aria-hidden="true" className={styles.faqChevron} width="20" height="20"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
-                </button>
-                <AnimatePresence>
-                  {openFaq === i && (
-                    <motion.div
-                      className={styles.faqAnswer}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <p>{faq.answer}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                </summary>
+                <div className={styles.faqAnswer}><p>{faq.answer}</p></div>
+              </details>
             ))}
           </div>
         </div>
@@ -396,11 +342,11 @@ export default function PricingPage() {
       {/* CTA */}
       <section className={`section ${styles.ctaSection}`}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <VapourText text="Let's Discuss Your Project" as="h2" className="section-title" />
+          <h2>Let’s discuss your project</h2>
           <p style={{ color: 'var(--fg-muted)', maxWidth: '500px', margin: '16px auto 32px' }}>
             Not sure which plan is right for you? Let&apos;s chat and find the perfect fit for your needs.
           </p>
-          <Link href="/contact" className="btn btn-primary">
+          <Link href="/contact/" prefetch={false} className="btn btn-primary">
             Get in Touch
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />

@@ -1,0 +1,25 @@
+.trigger, .close {
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+.trigger { text-decoration: underline; margin-left: 12px; }
+.close { position: absolute; top: 10px; right: 14px; width: 44px; height: 44px; font-size: 1.5rem; }
+.dialog {
+  margin: auto;
+  padding: 0;
+  width: min(600px, 92vw);
+  max-height: 85svh;
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  font-size: .96rem;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop { background: #000b; }
+.dialog > form { padding: 32px; }
+.dialog h2 { font-size: 1.45rem; padding-right: 26px; }
+.dialog p { margin-block: 18px; }
+.dialog strong { color: var(--fg); }
